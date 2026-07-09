@@ -1,3 +1,5 @@
+import os
+import gdown
 import streamlit as st
 import tensorflow as tf
 import numpy as np
@@ -15,9 +17,23 @@ st.set_page_config(
 # ---------------------------------
 # Load Model
 # ---------------------------------
+import os
+import gdown
+import tensorflow as tf
+import streamlit as st
+
+MODEL_PATH = "Eye_Disease_CNN.keras"
+
+FILE_ID = "1vr2KPuIxKhrXcbXo-wMLcxqnezX228lC"
+
 @st.cache_resource
 def load_model():
-    return tf.keras.models.load_model("Eye_Disease_CNN.keras")
+
+    if not os.path.exists(MODEL_PATH):
+        url = f"https://drive.google.com/uc?id={FILE_ID}"
+        gdown.download(url, MODEL_PATH, quiet=False)
+
+    return tf.keras.models.load_model(MODEL_PATH)
 
 model = load_model()
 
