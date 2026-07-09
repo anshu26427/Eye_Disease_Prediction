@@ -1,7 +1,7 @@
-tensorflow
 streamlit
+tensorflow==2.19.0
 numpy
 matplotlib
 pillow
 scikit-learn
-opencv-python
+opencv-python-headless
